@@ -20,7 +20,7 @@
 | 言語・記法 | Bash, C, C++, Elm, Go, HTML5, Java, JavaScript, PHP, Python, Ruby, Rust, Swift, TeX |
 | フレームワーク | Jetpack Compose, Rails, React Native, Spring, SwiftUI, UIKit |
 | OS・環境 | Android, CentOS, iOS, Linux, macOS, Shell, Terminal |
-| クラウド・サービス | App Store Connect, AWS, Firebase, GCP, IIJ |
+| クラウド・サービス | App Store Connect, AWS, Cloudflare, Firebase, GCP, IIJ |
 | 開発ツール・データベース | Docker, FFmpeg, find, Gradle, Hugo, Igor, IntelliJ, MySQL, Terraform, Xcode |
 | 電子工作 | Arduino, ESP32, PCBE, 電子工作 |
 | 学習・イベント | AtCoder, iOSDC, LPIC, カンファレンス |

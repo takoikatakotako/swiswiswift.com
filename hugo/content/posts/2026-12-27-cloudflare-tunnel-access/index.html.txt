@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>読み上げ</title>
+<h1>読み上げ</h1>
+<form id="form">
+  <textarea id="text" rows="5" cols="40" maxlength="300" required>こんにちは！</textarea><br>
+  <button id="submit">読み上げる</button>
+</form>
+<p id="status"></p>
+<audio id="audio" controls></audio>
+<script>
+  const get = (id) => document.getElementById(id);
+  get("form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    get("submit").disabled = true;
+    get("status").textContent = "音声を作っています…";
+    try {
+      const res = await fetch("/api/speech", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: get("text").value }),
+      });
+      if (!res.ok) throw new Error(await res.text());
+      URL.revokeObjectURL(get("audio").src);
+      get("audio").src = URL.createObjectURL(await res.blob());
+      get("status").textContent = "";
+      await get("audio").play();
+    } catch (err) {
+      get("status").textContent = err.message;
+    } finally {
+      get("submit").disabled = false;
+    }
+  });
+</script>
+</html>
