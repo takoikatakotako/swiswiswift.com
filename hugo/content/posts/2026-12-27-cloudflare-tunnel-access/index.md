@@ -17,13 +17,7 @@ Cloudflare Tunnelでサーバーまでの通り道を作り、Cloudflare Access�
 
 ## 構成
 
-```text
-ブラウザ / プログラム
-  → Cloudflare Access（使ってよい相手か確認）
-  → Cloudflare Tunnel
-  → サーバーのcloudflared（Accessの署名をもう一度確認）
-  → Webアプリ（127.0.0.1:8080）
-```
+<img src="architecture.svg" width="480" height="578" alt="構成図。ブラウザやプログラムからのアクセスは、Cloudflare Accessで確認され、Cloudflare Tunnelを通って自宅サーバーのcloudflaredに届く。cloudflaredがAccessの署名をもう一度確認し、127.0.0.1:8080のWebアプリへ渡す。" style="display:block;max-width:100%;height:auto;margin:1em 0">
 
 - サーバーのcloudflaredからCloudflareへ接続しに行くので、ルーターの設定は変えません。
 - Webアプリは`127.0.0.1`だけで待ち受けます。同じLANの端末からも、Accessを通らずに開くことはできません。
